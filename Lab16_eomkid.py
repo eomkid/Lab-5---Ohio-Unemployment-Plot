@@ -30,5 +30,9 @@ with open("OHUR.csv") as f:
         except ValueError:
             print("Their was an error in parsing the data")
             continue
-    print(len(dates), len(rates))
-    print(dates[0], rates[0])
+plt.plot(dates, rates)
+plt.title("Ohio Unemployment (by Month): 1976 - 2022")
+plt.xlabel("Dates")
+plt.ylabel("Unemployment Rate")
+plt.savefig("Ohio Unemployment from 1976 - 2022.png")
+plt.show()
