@@ -28,7 +28,7 @@ with open("OHUR.csv") as f:
                 row[dates_col], "%Y-%m-%d"))  # type:ignore
             rates.append(float(row[rates_col]))  # type:ignore
         except ValueError:
-            print("Their was an error in parsing the data")
+            print("There was an error in parsing the data")
             continue
 plt.plot(dates, rates)
 plt.title("Ohio Unemployment (by Month): 1976 - 2022")
