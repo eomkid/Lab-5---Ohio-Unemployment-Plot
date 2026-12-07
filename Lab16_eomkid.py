@@ -9,8 +9,26 @@ import matplotlib.pyplot as plt
 import csv
 import datetime
 
+dates_col = None
+rates_col = None
+
 with open("OHUR.csv") as f:
     reader = csv.reader(f)
     header = next(reader)
     for index, name in enumerate(header):
-        print(index, name)
+        if name == "DATE":
+            dates_col = index
+        if name == "OHUR":
+            rates_col = index
+    dates = []
+    rates = []
+    for row in reader:
+        try:
+            dates.append(datetime.datetime.strptime(
+                row[dates_col], "%Y-%m-%d"))  # type:ignore
+            rates.append(float(row[rates_col]))  # type:ignore
+        except ValueError:
+            print("Their was an error in parsing the data")
+            continue
+    print(len(dates), len(rates))
+    print(dates[0], rates[0])
